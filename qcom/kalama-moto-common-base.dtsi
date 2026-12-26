@@ -33,8 +33,30 @@
 	hw: hw { };
 };
 
+&chosen {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	ranges;
+	disable_console_update;
+
+	framebuffer@b8000000 {
+		compatible = "simple-framebuffer";
+		reg = <0x0 0xb8000000 0x0 (1080 * 2400 * 4)>;
+		width = <1080>;
+		height = <2400>;
+		stride = <(1080 * 4)>;
+		format = "a8r8g8b8";
+		status = "okay";
+	};
+};
+
 &reserved_memory {
 	/delete-node/ ramoops_region;
+
+	splash_region {
+		reg = <0x0 0xb8000000 0x0 0x02b00000>;
+		no-map;
+	};
 };
 
 &firmware {
