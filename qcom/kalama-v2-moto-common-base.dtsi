@@ -47,13 +47,18 @@
 		stride = <(1080 * 4)>;
 		format = "a8r8g8b8";
 		status = "okay";
+		memory-region = <&splash_mem>;
+		/* Keep the bootloader splash scanout fed after interconnect sync_state. */
+		interconnects = <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
+		clocks = <&gcc GCC_DISP_HF_AXI_CLK>;
 	};
 };
 
 &reserved_memory {
 	/delete-node/ ramoops_region;
 
-	splash_region {
+	splash_mem: splash_region {
 		reg = <0x0 0xb8000000 0x0 0x02b00000>;
 		no-map;
 	};
